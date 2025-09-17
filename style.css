@@ -1,0 +1,183 @@
+/* 🌸 Animated pastel gradient background */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(270deg, #fbc2eb, #a6c1ee, #b5ead7, #ffdac1);
+  background-size: 800% 800%;
+  animation: gradientShift 20s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #333;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #2c3e50;
+  text-shadow: 1px 2px 5px rgba(255,255,255,0.6);
+}
+
+/* 🌸 Buttons */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(255,255,255,0.4);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+button:active {
+  transform: scale(0.95);
+}
+
+/* 🌸 Custom input */
+.custom {
+  margin-top: 25px;
+}
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.4);
+  width: 95px;
+  margin-right: 8px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(5px);
+  text-align: center;
+  outline: none;
+  transition: 0.2s;
+}
+input:focus {
+  border-color: #a6c1ee;
+  box-shadow: 0 0 8px rgba(166,193,238,0.7);
+}
+
+/* 🌸 Timer container */
+.timer-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin-bottom: 25px;
+}
+
+svg {
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.3);
+  stroke-width: 16;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: url(#grad);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-dasharray: 754;
+  stroke-dashoffset: 754;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+  transition: stroke-dashoffset 1s linear;
+}
+
+.time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 38px;
+  font-weight: bold;
+  color: #2c3e50;
+  text-shadow: 1px 1px 5px rgba(255,255,255,0.6);
+}
+
+/* 🌸 Back button */
+.back-btn {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: rgba(181,234,215,0.6);
+  border: none;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(6px);
+}
+.back-btn:hover { background: rgba(157,224,195,0.8); }
+
+/* 🌸 Popup alert */
+.done-popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  color: #2c3e50;
+  font-size: 50px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.done-popup div {
+  animation: bounceIn 1.2s ease;
+}
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.done-popup button {
+  margin-top: 25px;
+  padding: 14px 24px;
+  background: #ffb6b9;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+.done-popup button:hover {
+  background: #fa9e9e;
+  transform: scale(1.05);
+}

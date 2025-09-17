@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Set Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>⏱️ Choose a Timer</h1>
+
+  <div class="buttons" id="preset-buttons"></div>
+
+  <div class="custom">
+    <input type="number" id="hours" placeholder="Hours" min="0">
+    <input type="number" id="minutes" placeholder="Minutes" min="0">
+    <input type="number" id="seconds" placeholder="Seconds" min="0">
+    <button onclick="startCustom()">Start Custom</button>
+  </div>
+
+  <script>
+    // Preset JSON
+    const timerData = {
+      eggs: [
+        { label: "🥚 Runny yolk (3 min)", h: 0, m: 3, s: 0 },
+        { label: "🥚 Jammy soft-boiled (8 min)", h: 0, m: 8, s: 0 },
+        { label: "🥚 Classic hard-boiled (10 min)", h: 0, m: 10, s: 0 },
+        { label: "🥚 Very firm hard-boiled (13 min)", h: 0, m: 13, s: 0 }
+      ],
+      tea: [
+        { label: "🍵 Green tea (2 min)", h: 0, m: 2, s: 0 },
+        { label: "🍵 White tea (3 min)", h: 0, m: 3, s: 0 },
+        { label: "🍵 Oolong tea (3 min)", h: 0, m: 3, s: 0 },
+        { label: "🍵 Black tea (5 min)", h: 0, m: 5, s: 0 },
+        { label: "🍵 Herbal tea (10 min)", h: 0, m: 10, s: 0 }
+      ]
+    };
+
+    const container = document.getElementById("preset-buttons");
+
+    [...timerData.eggs, ...timerData.tea].forEach(item => {
+      const btn = document.createElement("button");
+      btn.textContent = item.label;
+      btn.onclick = () => startTimer(item.h, item.m, item.s);
+      container.appendChild(btn);
+    });
+
+    function startCustom() {
+      const h = parseInt(document.getElementById("hours").value) || 0;
+      const m = parseInt(document.getElementById("minutes").value) || 0;
+      const s = parseInt(document.getElementById("seconds").value) || 0;
+
+      if (h === 0 && m === 0 && s === 0) {
+        alert("Enter a valid duration!");
+        return;
+      }
+      startTimer(h, m, s);
+    }
+
+    function startTimer(h, m, s) {
+      window.location.href = `timer.html?hours=${h}&minutes=${m}&seconds=${s}`;
+    }
+  </script>
+</body>
+</html>
